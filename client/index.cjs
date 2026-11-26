@@ -325,8 +325,33 @@ window.__ModuleLoader__.load({
         headers: { 'content-type': 'application/json' },
         ...options,
       })
-      const body = await response.json()
-      if (!response.ok || !body.ok) throw new Error(body.error || `HTTP ${response.status}`)
+      if (typeof response.text !== 'function') {
+        const body = await response.json()
+        if (!response.ok || !body || !body.ok) {
+          throw new Error((body && body.error) || `HTTP ${response.status}`)
+        }
+        return body.value
+      }
+      const raw = await response.text()
+      const preview = raw ? raw.slice(0, 200) : ''
+      if (!response.ok) {
+        if (response.status === 404) {
+          throw new Error(
+            `HTTP 404 ${path}: DSH 侧没有挂载 /kiro/api（kiro 插件后端未加载），实测路径 /kiro/api${path}${preview ? `；响应: ${preview}` : ''}`
+          )
+        }
+        throw new Error(`HTTP ${response.status} ${path}${preview ? `: ${preview}` : ''}`)
+      }
+      if (!raw) {
+        throw new Error(`HTTP ${response.status} ${path}: 响应 body 为空`)
+      }
+      let body
+      try {
+        body = JSON.parse(raw)
+      } catch {
+        throw new Error(`HTTP ${response.status} ${path}: 响应非合法 JSON: ${preview}`)
+      }
+      if (!body || !body.ok) throw new Error((body && body.error) || `HTTP ${response.status}`)
       return body.value
     }
 

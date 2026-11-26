@@ -102,27 +102,27 @@ export declare const Config: z<Schemastery.ObjectS<NoInfer<{
     region: z<string, string, "volatile">;
     profileArn: z<string, string, "volatile">;
     thinking: z<"enabled" | "disabled", "enabled" | "disabled", "volatile">;
-    reasoningEffort: z<"none" | "off" | "low" | "medium" | "high" | "xhigh" | "max", "none" | "off" | "low" | "medium" | "high" | "xhigh" | "max", "volatile">;
+    reasoningEffort: z<"off" | "none" | "low" | "medium" | "high" | "xhigh" | "max", "off" | "none" | "low" | "medium" | "high" | "xhigh" | "max", "volatile">;
     defaultContextWindow: z<number, number, "volatile-defined">;
     maxContextWindow: z<number, number, "volatile">;
     models: z<NoInfer<KiroCatalogModel[]>, NoInfer<KiroCatalogModel[]>, "volatile-defined">;
     streamIdleTimeoutMs: z<number, number, "volatile-defined">;
     tokenExpiryBufferMs: z<number, number, "volatile-defined">;
     retryPolicy: z<NoInfer<RetryPolicyConfig>, NoInfer<RetryPolicyConfig>, "volatile">;
-    createResponseApi: z<"off" | "auto" | "on", "off" | "auto" | "on", "volatile-defined">;
+    createResponseApi: z<"auto" | "on" | "off", "auto" | "on" | "off", "volatile-defined">;
 }>>, Schemastery.ObjectT<NoInfer<{
     proxyUrl: z<string, string, "volatile">;
     region: z<string, string, "volatile">;
     profileArn: z<string, string, "volatile">;
     thinking: z<"enabled" | "disabled", "enabled" | "disabled", "volatile">;
-    reasoningEffort: z<"none" | "off" | "low" | "medium" | "high" | "xhigh" | "max", "none" | "off" | "low" | "medium" | "high" | "xhigh" | "max", "volatile">;
+    reasoningEffort: z<"off" | "none" | "low" | "medium" | "high" | "xhigh" | "max", "off" | "none" | "low" | "medium" | "high" | "xhigh" | "max", "volatile">;
     defaultContextWindow: z<number, number, "volatile-defined">;
     maxContextWindow: z<number, number, "volatile">;
     models: z<NoInfer<KiroCatalogModel[]>, NoInfer<KiroCatalogModel[]>, "volatile-defined">;
     streamIdleTimeoutMs: z<number, number, "volatile-defined">;
     tokenExpiryBufferMs: z<number, number, "volatile-defined">;
     retryPolicy: z<NoInfer<RetryPolicyConfig>, NoInfer<RetryPolicyConfig>, "volatile">;
-    createResponseApi: z<"off" | "auto" | "on", "off" | "auto" | "on", "volatile-defined">;
+    createResponseApi: z<"auto" | "on" | "off", "auto" | "on" | "off", "volatile-defined">;
 }>>, "plain">;
 /**
  * One resolution's complete request facts. Connection, proxy, and token-policy
